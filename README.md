@@ -34,4 +34,4 @@ python translator_legacy.py
 - `FIX_LOG.md`：修复记录。
 
 ## 提示
-- 确保 `HF_TOKEN` 有可用额度；若遇到 402/429，可稍后重试或更换有配额的 Token。***
+- 确保 `HF_TOKEN` 有可用额度；若遇到 402/429，可稍后重试或更换有配额的 Token。

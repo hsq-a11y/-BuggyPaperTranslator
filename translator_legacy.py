@@ -24,7 +24,6 @@ client = OpenAI(
     base_url="https://router.huggingface.co/v1",
 )
 
-# 配置日志（只输出 ERROR 级别，减少与进度条的干扰）
 logging.basicConfig(level=logging.ERROR)
 logger = logging.getLogger(__name__)
 
@@ -40,7 +39,7 @@ def translate_text(text):  # 用来调用API翻译传入的文本
     model_name = "openai/gpt-oss-120b:fastest"
 
     system_prompt = (
-        "请你作为一位本文研究领域的专家，翻译内容为中文，输入文本是论文标题或摘要，不要提示用户补充内容。保证翻译结果准确且符合学术表达习惯，内容连贯，不含多余的空格和换行符。"
+        "你是一位本文研究领域的专家，输入文本是论文标题或摘要，将它翻译成中文，不要提示用户补充内容。保证翻译结果准确且符合学术表达习惯，内容连贯，不含多余的空格和换行符。"
     )
 
     try:
@@ -120,8 +119,7 @@ def main():
             date = row['date']
             paper_url = row['paper_url']
             score = row['score']
-            
-            # 更新进度条描述（固定长度，避免过长）
+
             pbar.set_description(f"Translating: {title[:36]}...")
             
             # 翻译标题

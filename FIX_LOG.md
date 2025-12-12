@@ -12,7 +12,7 @@ import qtmd -> from tqdm import tqdm, 拼写错误
 
 模型名称closeai/chatgpt-6  -> openai/gpt-oss-120b:fastest
 
-temperature过高调至0.3
+temperature过高调至0.2
 
 max_tokens过低调至1024
 
